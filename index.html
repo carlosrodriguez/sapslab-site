@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sapslab Services, LLC — AI-Powered Solutions</title>
+  <meta name="description" content="Sapslab Services builds AI-enabled solutions that help organizations work smarter. From intelligent grant discovery to automated document generation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --color-bg: #0a0a0a;
+      --color-surface: #111111;
+      --color-border: #1a1a1a;
+      --color-text: #e5e5e5;
+      --color-text-muted: #737373;
+      --color-accent: #3b82f6;
+      --color-accent-dim: rgba(59, 130, 246, 0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .logo {
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--color-text);
+    }
+
+    .nav-email {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-email:hover { color: var(--color-accent); }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 2rem 6rem;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .hero-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 2rem;
+    }
+
+    h1 strong {
+      font-weight: 500;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--color-text-muted);
+      max-width: 560px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* Divider */
+    .divider {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .divider hr {
+      border: none;
+      height: 1px;
+      background: var(--color-border);
+    }
+
+    /* About */
+    .about {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .about-text {
+      color: var(--color-text-muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .about-text p + p { margin-top: 1.25rem; }
+
+    /* Products */
+    .products {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 2rem 5rem;
+    }
+
+    .product-card {
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 2.5rem;
+      background: var(--color-surface);
+      transition: border-color 0.3s;
+    }
+
+    .product-card:hover { border-color: #252525; }
+
+    .product-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      background: var(--color-accent-dim);
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      margin-bottom: 1.25rem;
+    }
+
+    .product-name {
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+
+    .product-desc {
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--color-border);
+      padding: 3rem 2rem;
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-left {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      font-weight: 300;
+    }
+
+    .footer-right a {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-right a:hover { color: var(--color-text); }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.5rem; }
+      .hero { padding: 7rem 1.5rem 4rem; }
+      .about { padding: 3.5rem 1.5rem; }
+      .products { padding: 0 1.5rem 3.5rem; }
+      .divider { padding: 0 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      footer { padding: 2.5rem 1.5rem; }
+      .product-card { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Sapslab Services</div>
+    <a href="mailto:info@sapslabservices.com" class="nav-email">info@sapslabservices.com</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-label">Sapslab Services, LLC</div>
+    <h1>We build <strong>AI-powered</strong> solutions for the modern enterprise</h1>
+    <p class="hero-sub">From intelligent automation to data-driven decision making, we design and deploy software that transforms how organizations operate.</p>
+  </section>
+
+  <div class="divider"><hr></div>
+
+  <section class="about">
+    <div class="about-grid">
+      <div>
+        <div class="about-label">What we do</div>
+        <h2>Software that works smarter so you can too</h2>
+      </div>
+      <div class="about-text">
+        <p>Sapslab Services builds AI-enabled solutions that help organizations work smarter. From intelligent grant discovery to automated document generation, we design and deploy software that transforms how businesses operate.</p>
+        <p>We focus on practical AI — tools that solve real problems, reduce manual work, and deliver measurable results.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="products">
+    <div class="product-card">
+      <div class="product-badge">Flagship Product</div>
+      <div class="product-name">GrantBeam</div>
+      <p class="product-desc">AI-powered grant discovery and drafting for nonprofits. GrantBeam matches organizations with funding opportunities and streamlines the entire grant application process — from discovery to submission.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-left">&copy; 2026 Sapslab Services, LLC</div>
+    <div class="footer-right">
+      <a href="mailto:info@sapslabservices.com">info@sapslabservices.com</a>
+    </div>
+  </footer>
+
+</body>
+</html>
